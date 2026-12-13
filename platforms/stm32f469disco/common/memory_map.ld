@@ -29,8 +29,9 @@ MEMORY
   FLASH_KEY_STOR(r)     : ORIGIN = 0x08004000,  LENGTH = 16K
   /* MicroPython file system */
   FLASH_UPY_FS(r)       : ORIGIN = 0x08008000,  LENGTH = 96K
-  /* Main Firmware */
-  FLASH_MAIN_FW(rx)     : ORIGIN = 0x08020000,  LENGTH = 1664K
+  /* Main Firmware; sector 20 (128K) and sector 21 are reserved outside the
+   * signed/write-protected range. Sector 20 stores the mutable wipe record. */
+  FLASH_MAIN_FW(rx)     : ORIGIN = 0x08020000,  LENGTH = 1408K
   /* Bootloader copy 1, stored in the flash memory */
   FLASH_BL1 (rx)        : ORIGIN = 0x081C0000,  LENGTH = _bl_sect_size
   /* Bootloader copy 2, stored in the flash memory */
